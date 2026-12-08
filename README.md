@@ -69,3 +69,14 @@ Run the suite via the BrowserStack SDK:
 ```bash
 browserstack-sdk pytest
 ```
+
+## Screenshots
+
+### Login Page
+![SauceDemo Login Page](docs/screenshots/01-login.png)
+
+### Inventory Page (Sorted Low-to-High)
+![SauceDemo Inventory Sorted Low to High](docs/screenshots/02-inventory-sorted.png)
+
+### Checkout Complete
+![SauceDemo Checkout Complete](docs/screenshots/03-checkout-complete.png)

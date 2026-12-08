@@ -24,8 +24,8 @@ class CartPage(BasePage):
 
     def get_cart_item_names(self) -> list[str]:
         """Return the names of all items currently in the cart."""
-        elements = self.find_all_visible(self.CART_ITEM_NAMES)
-        return [el.text.strip() for el in elements]
+        self.find_visible(self.CHECKOUT_BUTTON)
+        return self.get_all_texts(self.CART_ITEM_NAMES)
 
     def start_checkout(self) -> None:
         """Click the Checkout button to proceed to step one."""

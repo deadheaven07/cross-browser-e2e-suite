@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
@@ -47,6 +48,20 @@ class BasePage:
     def get_text(self, locator: Locator) -> str:
         """Wait until an element is visible and return its trimmed text."""
         return self.find_visible(locator).text.strip()
+
+    def get_all_texts(self, locator: Locator) -> list[str]:
+        """Wait until all matching elements are visible and return their trimmed texts."""
+        def _read_texts(driver: WebDriver) -> list[str] | bool:
+            elements = driver.find_elements(*locator)
+            if not elements or not all(el.is_displayed() for el in elements):
+                return False
+            return [el.text.strip() for el in elements]
+
+        return WebDriverWait(
+            self.driver,
+            self.DEFAULT_TIMEOUT,
+            ignored_exceptions=(StaleElementReferenceException,),
+        ).until(_read_texts)
 
     def select_by_value(self, locator: Locator, value: str) -> None:
         """Select an option from a <select> element by its value attribute."""

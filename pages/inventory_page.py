@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage, Locator
@@ -28,13 +30,11 @@ class InventoryPage(BasePage):
 
     def get_all_prices(self) -> list[float]:
         """Return all visible product prices as floats in display order."""
-        price_elements = self.find_all_visible(self.ITEM_PRICES)
-        return [float(el.text.strip().lstrip("$")) for el in price_elements]
+        return [float(re.sub(r"[^\d.]", "", text)) for text in self.get_all_texts(self.ITEM_PRICES)]
 
     def get_all_product_names(self) -> list[str]:
         """Return all visible product names in display order."""
-        name_elements = self.find_all_visible(self.ITEM_NAMES)
-        return [el.text.strip() for el in name_elements]
+        return self.get_all_texts(self.ITEM_NAMES)
 
     def add_item_to_cart_by_slug(self, item_slug: str) -> None:
         """Add an item to the cart using its data-test slug (e.g. 'sauce-labs-backpack')."""
