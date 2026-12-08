@@ -1,0 +1,24 @@
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+
+projectName: SauceDemo Cross-Browser E2E
+buildName: saucedemo-e2e-build
+sessionName: pytest-selenium-suite
+
+framework: pytest
+parallelsPerPlatform: 2
+
+platforms:
+  - os: Windows
+    osVersion: "11"
+    browserName: Chrome
+    browserVersion: latest
+  - os: OS X
+    osVersion: Sonoma
+    browserName: Safari
+    browserVersion: latest
+
+browserstackLocal: false
+debug: true
+networkLogs: true
+consoleLogs: info
